@@ -32,8 +32,7 @@ jobs:
           file: ./build-and-push/Dockerfile
           # If secrets are missing, push is set to false so the workflow still compiles successfully as a test run!
           #push: true
-          if: env.HAS_DOCKERHUB == 'true'
-          push: ${{ secrets.DOCKERHUB_USERNAME != '' || secrets.DOCKERHUB_USERNAME != '' }}
+          push: env.HAS_DOCKERHUB
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME || 'local-test' }}/myimage-ex4:latest
             ${{ secrets.DOCKERHUB_USERNAME || 'local-test' }}/myimage-ex4:v0.${{ github.run_number }}
